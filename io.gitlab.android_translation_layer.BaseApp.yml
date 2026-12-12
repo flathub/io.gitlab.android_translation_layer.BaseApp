@@ -109,12 +109,45 @@ modules:
       - type: patch
         path: patches/vixl_meson_support.patch
 
+  # copied from https://github.com/flathub/net.lutris.Lutris/blob/master/net.lutris.Lutris.yml
+  - name: libspeechd
+    config-opts:
+      - --disable-static
+      - --with-ibmtts=no
+      - --with-kali=no
+      - --with-baratinoo=no
+      - --with-voxin=no
+      - --without-flite
+      - --disable-python
+    cleanup:
+      - '*.la'
+      - '*.a'
+      - /include
+    sources:
+      - type: archive
+        url: https://github.com/brailcom/speechd/releases/download/0.12.1/speech-dispatcher-0.12.1.tar.gz
+        sha256: b14a5238d287d2dcce4dd42bbd66ca65fa228e7e683708267f7b34036f7ba4b4
+    modules:
+      # dotconf provides utility functions to parse config files. It's only linked with the speech-dispatcher server,
+      # which we aren't building, but it needs to exist to get past the ./configure step anyway
+      - name: dotconf
+        sources:
+          - type: archive
+            url: https://github.com/williamh/dotconf/archive/refs/tags/v1.4.1.tar.gz
+            sha512: a6cada8621295b268d4b4fd85bc0c207e78324c9e84754ead2fdf6c1598ec8bdf626f9c24e66063d921c95d73e83b50ab50416a9b4c9a7a631392552ec46f55a
+          - type: script
+            commands:
+              - autoreconf -fiv
+            dest-filename: autogen.sh
+        cleanup:
+          - '*'
+
   - name: bionic_translation
     buildsystem: meson
     sources:
       - type: git
         url: https://gitlab.com/android_translation_layer/bionic_translation.git
-        commit: 6253dec7f24a57a94039a088cb436d880e92e3be
+        commit: 764bd6c823fb1270dd1f19f4d23570fc7e4c7e43
         disable-submodules: true
 
   - name: art_standalone
@@ -132,7 +165,7 @@ modules:
     sources:
       - type: git
         url: https://gitlab.com/android_translation_layer/art_standalone.git
-        commit: 7ead96be8423b3789457b920336149f3f35a61d0
+        commit: 381138f574985b593eaaa64ad5660cfc4040d4b4
 
   # Build-time-only jar dependency for ATL jni_upcall_gen tool
   - name: asm
@@ -189,7 +222,7 @@ modules:
     sources:
       - type: git
         url: https://gitlab.com/android_translation_layer/android_translation_layer.git
-        commit: bbb4d469405cdaea585475b17daef13202bc7e23
+        commit: 2db81583224fa23503ef38ada9dcc25340a5652a
       - type: patch
         path: patches/android_translation_layer_appid.patch
 
