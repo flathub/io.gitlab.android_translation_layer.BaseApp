@@ -112,6 +112,7 @@ modules:
   # copied from https://github.com/flathub/net.lutris.Lutris/blob/master/net.lutris.Lutris.yml
   - name: libspeechd
     config-opts:
+      - --disable-nls
       - --disable-static
       - --with-ibmtts=no
       - --with-kali=no
